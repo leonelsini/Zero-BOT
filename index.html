@@ -696,9 +696,8 @@
 
     function headersAuth(extra = {}) {
       const token = obtenerTokenSesion();
-      return token
-        ? { ...extra, Authorization: `Bearer ${token}` }
-        : { ...extra };
+      const base = { "ngrok-skip-browser-warning": "true", ...extra };
+      return token ? { ...base, Authorization: `Bearer ${token}` } : base;
     }
 
     (function capturarTokenUrl() {
@@ -856,6 +855,7 @@
       panelVenta.classList.toggle("oculto", !(sesionUsuario.authenticated && sesionUsuario.esDT));
       poblarSelectJugadoresVenta();
     }
+
     function poblarSelectJugadoresVenta() {
       const select = document.getElementById("selectJugadorVenta");
       if (!select) return;
@@ -1114,7 +1114,10 @@
 
     async function sincronizarDesdeApi() {
       try {
-        const resp = await fetch(API_LIGA_URL, { cache: "no-store" });
+        const resp = await fetch(API_LIGA_URL, {
+          cache: "no-store",
+          headers: { "ngrok-skip-browser-warning": "true" },
+        });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         datosLiga = {
@@ -1171,7 +1174,7 @@
       }
       try {
         const parsed = JSON.parse(document.getElementById("areaJson").value);
-        datosLiga = {
+                datosLiga = {
           ...datosLiga,
           equipos: Array.isArray(parsed.equipos) ? parsed.equipos : [],
           tabla: Array.isArray(parsed.tabla) ? parsed.tabla : [],
