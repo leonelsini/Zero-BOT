@@ -590,7 +590,6 @@
         </div>
       </div>
     </header>
-
     <nav id="navTabs" class="nav-tabs">
       <button class="tab-btn activa" data-tab="tabla" type="button">🏆 Tabla</button>
       <button class="tab-btn" data-tab="equipos" type="button">🛡️ Equipos</button>
@@ -668,8 +667,8 @@
       <div id="estadoJson" class="estado-msg"></div>
     </section>
   </div>
-    <script>
-    const API_BASE_URL = "https://urgent-dem-conduct-fits.trycloudflare.com";
+  <script>
+    const API_BASE_URL = "https://aptitude-grunt-viscous.ngrok-free.dev";
     const API_LIGA_URL = `${API_BASE_URL}/api/liga`;
     const CLAVE_OWNER = "zfl-owner-2026";
     const STORAGE_KEY = "zfl_datos_liga_v1";
@@ -857,7 +856,7 @@
       panelVenta.classList.toggle("oculto", !(sesionUsuario.authenticated && sesionUsuario.esDT));
       poblarSelectJugadoresVenta();
     }
-          function poblarSelectJugadoresVenta() {
+    function poblarSelectJugadoresVenta() {
       const select = document.getElementById("selectJugadorVenta");
       if (!select) return;
       const equipoDT =
